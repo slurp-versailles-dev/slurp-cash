@@ -402,16 +402,18 @@ begin
     execute format('alter table cash.%I enable row level security', t);
     execute format('create policy %I on cash.%I for select to authenticated using (cash.has_company_access(company_id))', t || '_select', t);
     execute format('create policy %I on cash.%I for insert to authenticated with check (cash.can_write_company(company_id))', t || '_insert', t);
-    execute format('create policy %I on cash.%I for update to authenticated using (cash.can_write_company(company_id)) with check (cash.can_write_company(company_id))', t || '_update', t);
-    execute format('create policy %I on cash.%I for delete to authenticated using (cash.can_write_company(company_id))', t || '_delete', t);
+    if t <> 'integration_connections' then
+      execute format('create policy %I on cash.%I for update to authenticated using (cash.can_write_company(company_id)) with check (cash.can_write_company(company_id))', t || '_update', t);
+    end if;
+    if t <> 'sync_logs' then
+      execute format('create policy %I on cash.%I for delete to authenticated using (cash.can_write_company(company_id))', t || '_delete', t);
+    end if;
   end loop;
 end $$;
 
 -- Les paramètres de connexion et le journal ne sont modifiables que par un administrateur.
-drop policy integration_connections_update on cash.integration_connections;
 create policy integration_connections_update on cash.integration_connections for update to authenticated
   using (cash.is_company_admin(company_id)) with check (cash.is_company_admin(company_id));
-drop policy sync_logs_delete on cash.sync_logs;
 
 -- Journal d'audit : lecture seule (administrateurs et dirigeants), écrit uniquement par déclencheur.
 alter table cash.audit_logs enable row level security;
