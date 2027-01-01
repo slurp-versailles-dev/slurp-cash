@@ -121,7 +121,7 @@ async function logEnd(db: Db, id: string | undefined, c: Counter, error?: string
 function termFromPennylane(s: PlSupplier): { term: PaymentTerm; days: number | null } {
   const d = s.supplier_due_date_delay ?? null;
   const fdm = s.supplier_due_date_rule === "days_or_end_of_month";
-  if (d === null) return { term: "j30", days: null };
+  if (d === null) return { term: "comptant", days: null }; // délai non renseigné : défaut de l'application
   if (d === 0) return { term: "comptant", days: null };
   const known: Record<string, PaymentTerm> = { "7": "j7", "15": "j15", "30": fdm ? "j30_fdm" : "j30", "45": fdm ? "j45_fdm" : "j45", "60": "j60" };
   return known[String(d)] && !(fdm && ![30, 45].includes(d)) ? { term: known[String(d)], days: null } : { term: "personnalise", days: d };

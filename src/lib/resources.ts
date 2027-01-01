@@ -65,7 +65,7 @@ export const RESOURCES: Record<string, ResourceDef> = {
       { name: "contact_name", label: "Contact", type: "text" },
       { name: "email", label: "Email", type: "email" },
       { name: "phone", label: "Téléphone", type: "tel" },
-      { name: "payment_term", label: "Conditions de paiement", type: "select", options: PAYMENT_TERMS, required: true, default: "j30" },
+      { name: "payment_term", label: "Conditions de paiement", type: "select", options: PAYMENT_TERMS, required: true, default: "comptant" },
       { name: "payment_delay_days", label: "Délai personnalisé (jours)", type: "integer", min: 0, max: 365, help: "Utilisé si « Délai personnalisé »" },
       { name: "payment_method", label: "Moyen de paiement", type: "select", options: PAYMENT_METHODS, required: true, default: "virement" },
       { name: "debit_day", label: "Jour habituel de prélèvement", type: "integer", min: 1, max: 31 },
